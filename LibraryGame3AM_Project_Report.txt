@@ -1,0 +1,102 @@
+Project Report: Interactive Horror Story Game - The Library at 3 AM
+
+================================================================================
+Page 1 — Title / Abstract / Intro
+================================================================================
+
+**Project Title:**  
+Interactive Horror Story Game: The Library at 3 AM  
+
+**Student Details:**  
+Name: Debolina Metia  
+Roll No.: 12345  
+Course: Computer Science  
+Guide: Prof. John Doe  
+Semester: 6th  
+Institution: XYZ University  
+Submission Date: October 15, 2023  
+
+**Abstract:**  
+This project develops an interactive horror story game set in a mysterious library at 3 AM, implemented using JavaFX for the graphical user interface and MySQL for data persistence. The game features a choose-your-own-adventure narrative with multiple endings, atmospheric audio, and visual effects to enhance immersion. Players navigate through story nodes by making choices that branch the storyline, leading to good, bad, or mysterious endings. The application saves player progress and name in a database, allowing for resumed gameplay. The aim is to create an engaging, horror-themed experience that demonstrates proficiency in JavaFX development, database integration, and interactive storytelling. The game includes typewriter text effects, background music, and scene-specific animations. Key challenges addressed include handling multimedia assets, managing game state, and ensuring a responsive user interface. The result is a fully functional game that runs on Windows with Java 11+ and JavaFX SDK, providing an educational example of modern Java application development. (148 words)  
+
+**Keywords:**  
+Horror Game, JavaFX, MySQL, Interactive Story, Database Persistence  
+
+================================================================================
+Page 2 — Problem Statement, Objectives, Scope
+================================================================================
+
+**1. Introduction / Background:**  
+In the digital age, interactive storytelling has evolved from traditional books to immersive computer games. Horror genres particularly benefit from user choices that affect outcomes, creating tension and replayability. This project builds on JavaFX's capabilities for rich GUIs and multimedia handling, combined with database storage for progress tracking. The library setting at 3 AM provides a classic horror trope, enhanced by atmospheric elements like rain sounds and flickering lights.  
+
+**2. Problem Statement:**  
+Traditional static stories lack interactivity, and many games require complex setups. There is a need for a simple, self-contained horror game that saves progress without external dependencies beyond basic installations.  
+
+**3. Objectives:**  
+- Develop a fully functional interactive horror story game with multiple endings.  
+- Implement progress saving using MySQL database.  
+- Integrate multimedia elements (images, audio) for immersion.  
+- Ensure responsive UI with animations and effects.  
+- Provide a user-friendly experience with name input and choice-based navigation.  
+
+**4. Scope & Limitations:**  
+- Scope: Core game mechanics, story with 20+ nodes, database integration, basic animations.  
+- Limitations: No multiplayer, limited to Windows OS, requires MySQL setup, assets must be pre-provided.  
+
+**5. Use Case Diagram:**  
+[Text Description]  
+Actors: Player  
+Use Cases:  
+- Enter Name (Player -> MainMenu)  
+- Start Game (Player -> GameController -> StoryPanel)  
+- Make Choice (Player -> StoryPanel -> Next Node)  
+- Reach Ending (GameController -> EndingPanel)  
+- Save/Load Progress (GameController -> DatabaseManager)  
+
+================================================================================
+Page 3 — Tools, Design & Data Model
+================================================================================
+
+**5. Technology Stack:**  
+- Java 11+ (programming language)  
+- JavaFX 17 (GUI framework)  
+- MySQL 8.0 (database)  
+- MySQL Connector/J (JDBC driver)  
+- Windows 11 (operating system)  
+- Command Prompt (compilation/runtime)  
+
+**6. System Architecture:**  
+The application follows an MVC-like pattern: Main (entry), GameController (logic), StoryPanel/MainMenu/EndingPanel (views), StoryData (model), DatabaseManager (persistence). JavaFX handles UI, MediaPlayer for audio, and JDBC for DB. Diagram: [Main] -> [GameController] -> [Views] | [DatabaseManager]  
+
+**7. Data Model / Key Tables / Inputs & Outputs:**  
+- Table: progress (id INT PK, current_node VARCHAR, player_name VARCHAR)  
+- Inputs: Player name (text), Choices (button clicks)  
+- Outputs: Story text (typewriter), Images (backgrounds), Audio (playback), Endings (text)  
+
+================================================================================
+Page 4 — 5 Step-by-Step Worked Procedure
+================================================================================
+
+**Step 1: Setup Environment**  
+Download JavaFX SDK and extract to folder. Install MySQL, create database 'library_game'. Place assets in assets/ folders. Compile: javac -cp . --module-path <javafx-lib> --add-modules javafx.controls,javafx.media *.java. Run: java --module-path <javafx-lib> --add-modules javafx.controls,javafx.media -cp mysql-connector.jar Main.  
+[Image: Screenshot of command prompt compilation]  
+
+**Step 2: Database Initialization**  
+Run TestConnection.java to verify MySQL connection. DatabaseManager auto-creates 'progress' table on first run. SQL: CREATE TABLE IF NOT EXISTS progress (id INT PRIMARY KEY, current_node VARCHAR(255), player_name VARCHAR(255)).  
+[Image: MySQL Workbench showing table creation]  
+
+**Step 3: Launch Game**  
+Execute run command. Main.java prints README, initializes GameController, sets MainMenu scene. Player enters name, clicks Start.  
+[Image: Main menu screenshot with name input]  
+
+**Step 4: Gameplay Navigation**  
+GameController loads 'start' node from StoryData map. StoryPanel displays text with typewriter effect, background image, choice buttons. Clicking choice calls loadNode(nextId), saves progress: INSERT INTO progress VALUES (1, 'node_id', 'name') ON DUPLICATE UPDATE.  
+[Image: Story panel with choices]  
+
+**Step 5: Ending and Restart**  
+On ending node (isEnding=true), EndingPanel shows type/text, restart/exit buttons. Restart resets to MainMenu. Progress loads on startup: SELECT current_node, player_name FROM progress WHERE id=1.  
+[Image: Ending screen screenshot]  
+
+================================================================================
+End of Report
+================================================================================

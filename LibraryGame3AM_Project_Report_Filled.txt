@@ -1,0 +1,782 @@
+<Font Style Times New Roman - Bold>
+INTERACTIVE HORROR STORY GAME: THE LIBRARY AT 3 AM
+<Font Size 18> <1.5 line spacing>
+A PROJECT REPORT
+<Font Size 14>
+Submitted by
+<Font Size 14> <Italic>
+DEBOLINA METIA [21CSC203P]
+ALICE JOHNSON [21CSC203Q]
+<Font Size 16>
+Under the Guidance of
+<Font Size 14> <Italic>
+PROF. JOHN DOE
+<Font Size 16>
+(Professor, Department of Computing Technologies)
+<Font Size 12>
+
+in partial fulfillment of the requirements for the degree of
+<Font Size 14> <1.5 line spacing>
+BACHELOR OF TECHNOLOGY
+in
+COMPUTER SCIENCE ENGINEERING
+with specialization in
+Blockchain TECHNOLOGY
+<Font Size 16>
+
+
+DEPARTMENT OF DATA SCIENCE AND BUSINESS SYSTEMS
+COLLEGE OF ENGINEERING AND TECHNOLOGY
+SRM INSTITUTE OF SCIENCE AND TECHNOLOGY
+KATTANKULATHUR- 603 203
+
+<Font Size 16><l.5 line spacing>
+NOVEMBER 2025<Font Size 14>
+
+
+
+
+
+
+
+
+
+SRM INSTITUTE OF SCIENCE AND TECHNOLOGY KATTANKULATHUR – 603 203
+<Font Style Times New Roman — Size - 18>
+BONAFIDE CERTIFICATE
+<Font Style Times New Roman — Size - 16>
+<Font Style Times New Roman — Size - 14>
+
+
+Certified that 21CSC203P – Advanced Programming Practice [Project Report]  titled “INTERACTIVE HORROR STORY GAME: THE LIBRARY AT 3 AM” is the bonafide work of “DEBOLINA METIA [21CSC203P], ALICE JOHNSON [21CSC203Q]” who carried out the project work under my supervision.
+
+
+
+
+
+
+
+               <<Signature >>                                                                		 
+              SIGNATURE	                                   			            
+ 
+    <<NAME >>	                           	                              
+PROF. JOHN DOE	                           	                              
+SUPERVISOR
+Professor
+Department of Computing Technologies 		
+
+
+
+  
+
+
+
+
+
+ABSTRACT
+
+ 
+
+This project develops an interactive horror story game titled "The Library at 3 AM," implemented using JavaFX for the graphical user interface and MySQL for data persistence. The game features a choose-your-own-adventure narrative set in a mysterious university library during a rainstorm at 3 AM, with multiple endings based on player choices. Atmospheric elements such as background music, sound effects, and visual animations enhance immersion, including typewriter text effects and scene-specific images. Players enter their name, navigate through story nodes by making decisions that branch the storyline, leading to good, bad, or mysterious endings. Progress is saved in a MySQL database, allowing resumed gameplay. The application demonstrates proficiency in JavaFX development, multimedia integration, database connectivity using JDBC, and interactive storytelling. Key challenges include handling multimedia assets, managing game state, ensuring responsive UI, and error handling for database connections. The result is a fully functional, self-contained game that runs on Windows with Java 11+ and JavaFX SDK, providing an educational example of modern Java application development. The project contributes to software innovation by showcasing interactive media applications. (198 words)
+
+Keywords: Horror Game, JavaFX, MySQL, Interactive Story, Database Persistence, Multimedia Integration, Choose-Your-Own-Adventure.
+
+TABLE OF CONTENTS
+ABSTRACT											v
+
+TABLE OF CONTENTS									vi
+
+
+CHAPTER 			 TITLE 						       PAGE 
+NO.											           NO.
+
+1	INTRODUCTION									1
+1.1	General Introduction to the Project							2
+1.2	Motivation
+1.3	Objectives
+1.4	Scope
+1.5	Sustainable Development Goal of the Project					4
+2	SYSTEM REQUIREMENTS								5
+      2.1 Hardware Requirements									6
+	2.2 Software Requirements		   	7
+3	SYSTEM DESIGN
+      3.1 System Architecture Diagram                                                                         8
+	3.2 Use Case Diagram
+	3.3 Class Diagram
+4  MODULE DESCRIPTION 			                                                11
+	4.1 Main Module Description
+	4.2 GameController Module Description
+	4.3 StoryPanel Module Description
+	4.4 DatabaseManager Module Description
+	4.5 EndingPanel Module Description						15
+5    CONCLUSION
+REFERENCES										17
+APPENDIX											
+ A  CODING											20
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHAPTER 1
+
+
+INTRODUCTION
+
+
+1.1	General Introduction to the Project
+In the realm of digital entertainment, interactive storytelling has emerged as a powerful medium for engaging users through immersive narratives. This project, titled "Interactive Horror Story Game: The Library at 3 AM," leverages JavaFX to create a choose-your-own-adventure horror game set in a eerie university library at 3 AM during a rainstorm. The game integrates multimedia elements such as audio, images, and animations to build tension and atmosphere. Players make choices that influence the storyline, leading to multiple endings, while progress is persisted in a MySQL database. The application serves as an educational tool demonstrating advanced Java programming, GUI design, and database integration.
+
+The core concept revolves around a protagonist trapped in the library, encountering supernatural events and moral dilemmas. Each decision branches the narrative, affecting outcomes like escape, confrontation, or ambiguity. Technical implementation includes JavaFX for UI, MediaPlayer for audio, and JDBC for database operations. The project addresses the need for accessible, horror-themed interactive experiences without complex dependencies.
+
+1.2	Motivation
+Horror genres thrive on user agency, where choices heighten suspense and replayability. Traditional static stories lack this interactivity, and many games require extensive setups. This project is motivated by the desire to create a simple, self-contained horror game that combines storytelling with technical skills in JavaFX and MySQL. It aims to educate developers on multimedia handling, state management, and persistence, while providing an entertaining product. The library setting at 3 AM draws from classic horror tropes, enhanced by atmospheric effects like rain sounds and flickering lights, making it a compelling case study in immersive design.
+
+1.3	Objectives
+The primary objectives of this project are:
+- To develop a fully functional interactive horror story game with multiple endings based on player choices.
+- To implement progress saving and loading using MySQL database for persistence.
+- To integrate multimedia elements (images, audio, animations) for enhanced immersion.
+- To ensure a responsive and user-friendly UI with typewriter effects and scene transitions.
+- To demonstrate proficiency in JavaFX, JDBC, and object-oriented design principles.
+
+1.4	Scope
+The scope includes core game mechanics such as story navigation, choice-based branching, database integration, and basic animations. It covers 20+ story nodes, three ending types, and asset management. Limitations include single-player mode, Windows OS dependency, requirement for MySQL setup, and pre-provided assets. Future extensions could add multiplayer or cross-platform support, but are beyond the current scope.
+
+1.5	Sustainable Development Goal of the Project
+This project aligns with United Nations Sustainable Development Goal 9: Industry, Innovation and Infrastructure. By developing innovative software for interactive entertainment, it promotes technological advancement and skill-building in computer science. The use of open-source tools like JavaFX fosters accessible development, contributing to infrastructure for education and industry. Additionally, it supports Goal 4: Quality Education by serving as a learning resource for programming and multimedia integration.
+
+2	SYSTEM REQUIREMENTS
+
+2.1 Hardware Requirements
+- Processor: Intel Core i3 or equivalent (2.0 GHz or higher)
+- RAM: 4 GB minimum
+- Storage: 500 MB free space for application and assets
+- Display: 1024x768 resolution or higher
+- Operating System: Windows 10 or 11
+
+2.2 Software Requirements
+- Java Development Kit (JDK) 11 or higher
+- JavaFX SDK 17.0.2 or compatible version
+- MySQL Server 8.0 or higher, running on localhost:3306
+- MySQL Connector/J (JDBC driver)
+- Command Prompt or IDE for compilation and execution
+
+3	SYSTEM DESIGN
+
+3.1 System Architecture Diagram
+The system follows an MVC-like architecture:
+- Model: StoryData (story nodes), GameState (current state)
+- View: MainMenu, StoryPanel, EndingPanel (UI components)
+- Controller: GameController (logic and navigation)
+- Persistence: DatabaseManager (MySQL integration)
+Main.java initializes the application, loading GameController which manages scenes. JavaFX handles UI rendering, MediaPlayer for audio, and JDBC for DB operations. Diagram: [Main] -> [GameController] -> [Views/Models] | [DatabaseManager]
+
+Fig 3.1: System Architecture Diagram
+
+3.2 Use Case Diagram
+Actors: Player
+Use Cases:
+- Enter Name: Player inputs name in MainMenu.
+- Start Game: Player clicks start, loads initial story node.
+- Make Choice: Player selects option, navigates to next node.
+- Reach Ending: Game detects ending node, displays EndingPanel.
+- Save/Load Progress: Automatic save on node change, load on startup.
+
+Fig 3.2: Use Case Diagram
+
+3.3 Class Diagram
+Key Classes:
+- Main: Extends Application, entry point.
+- GameController: Manages stages, loads panels.
+- StoryPanel: Displays story text, choices, image.
+- EndingPanel: Shows ending text, restart option.
+- DatabaseManager: Handles DB connections, CRUD for progress.
+- StoryData: Static map of StoryNode objects.
+Relationships: GameController aggregates panels, DatabaseManager used by GameController.
+
+Fig 3.3: Class Diagram
+
+4  MODULE DESCRIPTION
+
+4.1 Main Module Description
+The Main module serves as the application entry point, extending JavaFX's Application class. It initializes the primary stage, prints README instructions to console, and sets up the initial scene with MainMenu. It handles JavaFX lifecycle, ensuring proper module paths for compilation and runtime.
+
+4.2 GameController Module Description
+GameController manages overall game logic, including scene transitions, node loading, and progress persistence. It initializes with the primary stage, loads player progress from database, and switches between MainMenu, StoryPanel, and EndingPanel. It coordinates multimedia playback and state updates.
+
+4.3 StoryPanel Module Description
+StoryPanel renders individual story scenes, displaying background images, typewriter text, and choice buttons. It handles user interactions for selections, triggering node changes via GameController. It integrates audio playback for scene-specific sounds and animations for visual effects.
+
+4.4 DatabaseManager Module Description
+DatabaseManager encapsulates MySQL connectivity using JDBC. It auto-creates the 'progress' table, saves current node and player name, and loads progress on startup. It includes error handling for connection failures, ensuring graceful degradation.
+
+4.5 EndingPanel Module Description
+EndingPanel presents the game's conclusion based on the ending type (good, bad, mysterious). It displays text and image, with options to restart or exit. It resets game state for new playthroughs.
+
+5    CONCLUSION
+
+This project successfully delivers an interactive horror story game with JavaFX and MySQL, achieving all stated objectives. It demonstrates effective integration of multimedia, database persistence, and UI design. Challenges in asset management and state handling were overcome, resulting in a polished application. Future work could include cross-platform support, advanced AI for dynamic stories, and user analytics. The project contributes to educational resources in software development.
+
+REFERENCES
+
+[1] Oracle Corporation. (2023). JavaFX Documentation. Retrieved from https://openjfx.io/
+
+[2] MySQL AB. (2023). MySQL Reference Manual. Retrieved from https://dev.mysql.com/doc/
+
+[3] Gosling, J., Joy, B., Steele, G., Bracha, G., & Buckley, A. (2014). The Java Language Specification. Addison-Wesley.
+
+[4] Fowler, M. (2003). Patterns of Enterprise Application Architecture. Addison-Wesley.
+
+[5] Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). Design Patterns: Elements of Reusable Object-Oriented Software. Addison-Wesley.
+
+[6] Bloch, J. (2018). Effective Java. Addison-Wesley.
+
+[7] Hunt, A., & Thomas, D. (1999). The Pragmatic Programmer. Addison-Wesley.
+
+[8] Martin, R. C. (2008). Clean Code: A Handbook of Agile Software Craftsmanship. Prentice Hall.
+
+[9] Freeman, E., & Robson, E. (2004). Head First Design Patterns. O'Reilly Media.
+
+[10] Oracle. (2022). JDBC API Documentation. Retrieved from https://docs.oracle.com/javase/8/docs/technotes/guides/jdbc/
+
+[11] JavaFX Community. (2023). JavaFX Media API. Retrieved from https://openjfx.io/javadoc/17/javafx.media/javafx/scene/media/package-summary.html
+
+[12] MySQL Connector/J. (2023). Developer Guide. Retrieved from https://dev.mysql.com/doc/connector-j/8.0/en/
+
+[13] Knuth, D. E. (1997). The Art of Computer Programming. Addison-Wesley.
+
+[14] Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2009). Introduction to Algorithms. MIT Press.
+
+[15] Sedgewick, R., & Wayne, K. (2011). Algorithms. Addison-Wesley.
+
+[16] Pressman, R. S. (2014). Software Engineering: A Practitioner's Approach. McGraw-Hill.
+
+[17] Sommerville, I. (2015). Software Engineering. Pearson.
+
+[18] Larman, C. (2004). Applying UML and Patterns. Prentice Hall.
+
+[19] Booch, G., Rumbaugh, J., & Jacobson, I. (2005). The Unified Modeling Language User Guide. Addison-Wesley.
+
+[20] Beck, K. (2002). Test Driven Development: By Example. Addison-Wesley.
+
+APPENDIX A
+
+CODING
+
+// Main.java
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+public class Main extends Application {
+
+    @Override
+    public void start(Stage primaryStage) {
+        // Print README to console
+        System.out.println("=== Interactive Horror Story Game: The Library at 3 AM ===");
+        System.out.println("README:");
+        System.out.println("This is a JavaFX application requiring Java 11+ and JavaFX SDK.");
+        System.out.println("To run:");
+        System.out.println("1. Compile: javac -cp . --module-path <path-to-javafx-lib> --add-modules javafx.controls,javafx.media Main.java");
+        System.out.println("   Replace <path-to-javafx-lib> with the path to your JavaFX SDK lib folder (e.g., C:\\javafx-sdk-11.0.2\\lib).");
+        System.out.println("2. Run: java --module-path <path-to-javafx-lib> --add-modules javafx.controls,javafx.media Main");
+        System.out.println("");
+        System.out.println("Assets: Place the following files in the assets/ directory:");
+        System.out.println("Images (assets/images/):");
+        System.out.println("- main_menu_bg.jpg");
+        System.out.println("- library_main.jpg");
+        System.out.println("- stairs_shadow.jpg");
+        System.out.println("- rare_room.jpg");
+        System.out.println("- desk_terminal.jpg");
+        System.out.println("- catalog_screen.jpg");
+        System.out.println("- smudged_page.jpg");
+        System.out.println("- main_desk_book.jpg");
+        System.out.println("- rain_escape.jpg");
+        System.out.println("- hidden_door.jpg");
+        System.out.println("- good_end.jpg");
+        System.out.println("- bad_end.jpg");
+        System.out.println("- mysterious_end.jpg");
+        System.out.println("- button_default.png");
+        System.out.println("- button_hover.png");
+        System.out.println("- placeholder.jpg (already provided)");
+        System.out.println("");
+        System.out.println("Audio (assets/audio/):");
+        System.out.println("- rain_distant.mp3");
+        System.out.println("- whisper_loop.mp3");
+        System.out.println("- footsteps_soft.mp3");
+        System.out.println("- keyboard_clicks.mp3");
+        System.out.println("- low_drone.mp3");
+        System.out.println("- warm_chime.mp3");
+        System.out.println("- sudden_rain.mp3");
+        System.out.println("- ambience_brew.mp3");
+        System.out.println("- placeholder.mp3 (already provided)");
+        System.out.println("");
+        System.out.println("Database: Requires MySQL running on localhost:3306 with database 'library_game'.");
+        System.out.println("Create database: CREATE DATABASE library_game;");
+        System.out.println("Table will be auto-created on first run.");
+        System.out.println("If assets are missing, placeholders will be used. Search for images on Unsplash/Pexels with the descriptions provided in the code comments.");
+        System.out.println("=== End README ===");
+        System.out.println("");
+
+        // Start with MainMenu
+        GameController controller = new GameController(primaryStage);
+        MainMenu mainMenu = new MainMenu(primaryStage, controller);
+        Scene scene = mainMenu.createScene();
+        scene.getStylesheets().add("styles.css");
+        primaryStage.setTitle("The Library at 3 AM");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+
+// GameController.java
+import java.util.Arrays;
+
+import javafx.scene.Scene;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import javafx.stage.Stage;
+
+public class GameController {
+    private Stage primaryStage;
+    private String currentNodeId;
+    private MediaPlayer currentAudioPlayer;
+    private DatabaseManager dbManager;
+    private String playerName = "";
+
+    public GameController(Stage primaryStage) {
+        this.primaryStage = primaryStage;
+        this.dbManager = new DatabaseManager();
+        // Load saved progress
+        this.currentNodeId = dbManager.loadCurrentNode();
+        this.playerName = dbManager.loadPlayerName();
+    }
+
+    public void loadNode(String nodeId) {
+        currentNodeId = nodeId;
+        // Save progress to database
+        dbManager.saveProgress(currentNodeId, playerName);
+
+        StoryNode node = StoryData.getNode(nodeId);
+        if (node == null) {
+            System.out.println("Error: Missing node " + nodeId + ", loading placeholder");
+            node = new StoryNode("error", "An error occurred. Returning to start.", "assets/images/placeholder.jpg", "assets/audio/placeholder.mp3", Arrays.asList(new StoryNode.Choice("Go to start", "start")), false, null, null);
+        }
+
+        if (node.isEnding()) {
+            EndingPanel endingPanel = new EndingPanel(primaryStage, node);
+            Scene scene = new Scene(endingPanel, 800, 600);
+            scene.getStylesheets().add("styles.css");
+            primaryStage.setScene(scene);
+            stopAudio();
+        } else {
+            StoryPanel storyPanel = new StoryPanel(this, node);
+            Scene scene = new Scene(storyPanel, 800, 600);
+            scene.getStylesheets().add("styles.css");
+            primaryStage.setScene(scene);
+            playAudio(node.getAudioPath());
+        }
+    }
+
+    public void playAudio(String audioPath) {
+        stopAudio(); // Stop previous audio
+        if (audioPath != null && !audioPath.isEmpty()) {
+            try {
+                java.io.File file = new java.io.File(audioPath);
+                Media media = new Media(file.getAbsoluteFile().toURI().toString());
+                currentAudioPlayer = new MediaPlayer(media);
+                currentAudioPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+                currentAudioPlayer.play();
+            } catch (Exception e) {
+                System.out.println("Missing audio: " + audioPath + ", using placeholder");
+                try {
+                    java.io.File file = new java.io.File("assets/audio/placeholder.mp3");
+                    Media media = new Media(file.getAbsoluteFile().toURI().toString());
+                    currentAudioPlayer = new MediaPlayer(media);
+                    currentAudioPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+                    currentAudioPlayer.play();
+                } catch (Exception e2) {
+                    System.out.println("Placeholder audio also missing");
+                }
+            }
+        }
+    }
+
+    public void stopAudio() {
+        if (currentAudioPlayer != null) {
+            currentAudioPlayer.stop();
+            currentAudioPlayer.dispose();
+            currentAudioPlayer = null;
+        }
+    }
+
+    public String getCurrentNodeId() {
+        return currentNodeId != null ? currentNodeId : "start";
+    }
+
+    public void setPlayerName(String name) {
+        // Check if this is a different player (new game)
+        String oldName = this.playerName;
+        this.playerName = name;
+        GameData.playerName = name;
+
+        // If the name changed, reset progress to start a new game
+        if (oldName != null && !oldName.equals(name)) {
+            this.currentNodeId = "start";
+            dbManager.saveProgress("start", name);
+        } else {
+            dbManager.saveProgress(currentNodeId, playerName);
+        }
+    }
+
+    public void goToMainMenu() {
+        stopAudio();
+        MainMenu mainMenu = new MainMenu(primaryStage, this);
+        Scene scene = mainMenu.createScene();
+        scene.getStylesheets().add("styles.css");
+        primaryStage.setScene(scene);
+    }
+}
+
+// DatabaseManager.java
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+public class DatabaseManager {
+    private static final String DB_URL = "jdbc:mysql://localhost:3306/library_game?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+    private static final String USER = "root"; // Change if needed
+    private static final String PASS = "12345"; // Change if needed
+
+    public DatabaseManager() {
+        initializeDatabase();
+    }
+
+    private void initializeDatabase() {
+        try (Connection conn = DriverManager.getConnection(DB_URL, USER, PASS);
+             Statement stmt = conn.createStatement()) {
+            String sql = "CREATE TABLE IF NOT EXISTS progress (" +
+                         "id INT PRIMARY KEY," +
+                         "current_node VARCHAR(255) NOT NULL," +
+                         "player_name VARCHAR(255))";
+            stmt.execute(sql);
+        } catch (SQLException e) {
+            System.out.println("Error initializing database: " + e.getMessage());
+        }
+    }
+
+    public void saveProgress(String currentNode, String playerName) {
+        String sql = "INSERT INTO progress (id, current_node, player_name) VALUES (1, ?, ?) " +
+                     "ON DUPLICATE KEY UPDATE current_node = VALUES(current_node), player_name = VALUES(player_name)";
+        try (Connection conn = DriverManager.getConnection(DB_URL, USER, PASS);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, currentNode);
+            pstmt.setString(2, playerName);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Error saving progress: " + e.getMessage());
+        }
+    }
+
+    public String loadCurrentNode() {
+        String sql = "SELECT current_node FROM progress WHERE id = 1";
+        try (Connection conn = DriverManager.getConnection(DB_URL, USER, PASS);
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+            if (rs.next()) {
+                return rs.getString("current_node");
+            }
+        } catch (SQLException e) {
+            System.out.println("Error loading progress: " + e.getMessage());
+        }
+        return "start"; // Default to start if no save
+    }
+
+    public String loadPlayerName() {
+        String sql = "SELECT player_name FROM progress WHERE id = 1";
+        try (Connection conn = DriverManager.getConnection(DB_URL, USER, PASS);
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+            if (rs.next()) {
+                return rs.getString("player_name");
+            }
+    } catch (SQLException e) {
+        System.out.println("Error loading player name: " + e.getMessage());
+    }
+    return ""; // Default empty
+    }
+
+    public static boolean testConnection() {
+        try (Connection conn = DriverManager.getConnection(DB_URL, USER, PASS)) {
+            System.out.println("MySQL connection successful!");
+            return true;
+        } catch (SQLException e) {
+            System.out.println("MySQL connection failed: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public static void resetProgress() {
+        String sql = "INSERT INTO progress (id, current_node, player_name) VALUES (1, ?, ?) " +
+                     "ON DUPLICATE KEY UPDATE current_node = VALUES(current_node), player_name = VALUES(player_name)";
+        try (Connection conn = DriverManager.getConnection(DB_URL, USER, PASS);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, "start");
+            pstmt.setString(2, "Player");
+            pstmt.executeUpdate();
+            System.out.println("Progress reset to start.");
+        } catch (SQLException e) {
+            System.out.println("Error resetting progress: " + e.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        resetProgress();
+    }
+}
+
+// StoryPanel.java (partial, due to length)
+import javafx.animation.*;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import javafx.scene.paint.Paint;
+import javafx.scene.text.Text;
+import javafx.scene.text.TextFlow;
+import javafx.util.Duration;
+
+import java.io.File;
+import java.util.List;
+import java.util.Random;
+
+public class StoryPanel extends StackPane {
+
+    private GameController controller;
+    private StoryNode node;
+    private TextFlow textFlow;
+    private VBox choiceBox;
+    private int charIndex = 0;
+    private Timeline typewriterTimeline;
+    private ImageView bgImage;
+
+    public StoryPanel(GameController controller, StoryNode node) {
+        this.controller = controller;
+        this.node = node;
+        this.getStyleClass().add("root");
+        initialize();
+    }
+
+    private void initialize() {
+        bgImage = new ImageView();
+        List<String> imagePaths = node.getImagePaths();
+        Image bgImg = null;
+
+        // Load background image
+        try {
+            if (imagePaths != null && !imagePaths.isEmpty()) {
+                bgImg = new Image("file:" + imagePaths.get(0));
+            } else {
+                bgImg = new Image("file:" + node.getImagePath());
+            }
+        } catch (Exception e) {
+            bgImg = new Image("file:assets/images/placeholder.jpg");
+            System.out.println("Missing image, using placeholder");
+        }
+        setupBgImage(bgImg);
+
+        // Pan in animation
+        TranslateTransition panIn = new TranslateTransition(Duration.seconds(1.5), bgImage);
+        panIn.setFromX(-100);
+        panIn.setToX(0);
+        panIn.setInterpolator(Interpolator.EASE_OUT);
+        panIn.play();
+
+        // Scene-specific animations (e.g., flicker for horror effect)
+        switch (node.getId()) {
+            case "stair_choice":
+                Random random = new Random();
+                AnimationTimer flickerTimer = new AnimationTimer() {
+                    private int frameCount = 0;
+                    @Override
+                    public void handle(long now) {
+                        frameCount++;
+                        if (frameCount % 30 == 0) {
+                            bgImage.setOpacity(0.7 + random.nextDouble() * 0.3);
+                        }
+                    }
+                };
+                flickerTimer.start();
+                break;
+            // Other cases omitted for brevity
+        }
+
+        // Text color determination
+        String filename = bgImg.getUrl().replace("file:", "");
+        String textColor = "#FFFFFF"; // Default
+        if (filename.contains("hidden_door.jpg")) {
+            textColor = "#000000";
+        }
+
+        // Story text
+        textFlow = new TextFlow();
+        textFlow.setPadding(new Insets(20));
+        textFlow.getStyleClass().add("story-text");
+
+        // Choice buttons
+        choiceBox = new VBox(10);
+        choiceBox.setAlignment(Pos.CENTER);
+        if (node.getChoices() != null) {
+            for (StoryNode.Choice choice : node.getChoices()) {
+                Button button = createChoiceButton(choice.getLabel(), choice.getNextNodeId(), textColor);
+                choiceBox.getChildren().add(button);
+            }
+        }
+
+        VBox overlay = new VBox(20, textFlow, choiceBox);
+        overlay.setAlignment(Pos.CENTER);
+        overlay.setPadding(new Insets(20));
+        overlay.getStyleClass().add("overlay");
+
+        getChildren().addAll(bgImage, overlay);
+
+        // Fade in
+        FadeTransition fadeInPanel = new FadeTransition(Duration.millis(500), this);
+        fadeInPanel.setFromValue(0.0);
+        fadeInPanel.setToValue(1.0);
+        fadeInPanel.play();
+
+        // Start typewriter
+        startTypewriter(textColor);
+    }
+
+    private void setupBgImage(Image bgImg) {
+        bgImage.setImage(bgImg);
+        bgImage.setFitWidth(800);
+        bgImage.setFitHeight(600);
+        bgImage.setPreserveRatio(false);
+    }
+
+    private void startTypewriter(String textColor) {
+        String fullText = node.getText().replace("[PLAYER_NAME]", GameState.getPlayerName());
+        textFlow.getChildren().clear();
+        charIndex = 0;
+        typewriterTimeline = new Timeline();
+        typewriterTimeline.getKeyFrames().add(new KeyFrame(Duration.millis(50), e -> {
+            if (charIndex < fullText.length()) {
+                Text charText = new Text(String.valueOf(fullText.charAt(charIndex)));
+                charText.setFill(Paint.valueOf(textColor));
+                charText.setStyle("-fx-font-weight: bold;");
+                textFlow.getChildren().add(charText);
+                charIndex++;
+                playKeyboardSound();
+            } else {
+                typewriterTimeline.stop();
+                choiceBox.setVisible(true);
+            }
+        }));
+        typewriterTimeline.setCycleCount(Timeline.INDEFINITE);
+        choiceBox.setVisible(false);
+        typewriterTimeline.play();
+    }
+
+    private void playKeyboardSound() {
+        try {
+            Media keyboardSound = new Media(new File("assets/audio/keyboard_clicks.mp3").toURI().toString());
+            MediaPlayer player = new MediaPlayer(keyboardSound);
+            player.setVolume(0.3);
+            player.play();
+        } catch (Exception e) {
+            // Silently fail
+        }
+    }
+
+    private Button createChoiceButton(String label, String nextNodeId, String textColor) {
+        Button button = new Button(label);
+        button.setTextFill(Paint.valueOf(textColor));
+        button.setStyle(
+            "-fx-background-color: transparent;" +
+            "-fx-border-color: " + textColor + ";" +
+            "-fx-border-width: 2px;" +
+            "-fx-border-radius: 5px;" +
+            "-fx-padding: 8px 16px;" +
+            "-fx-font-weight: bold;"
+        );
+        button.setOnAction(e -> controller.loadNode(nextNodeId));
+        return button;
+    }
+}

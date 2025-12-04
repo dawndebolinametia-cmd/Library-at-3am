@@ -1,0 +1,99 @@
+/* Main styles for The Library at 3 AM */
+
+.root {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 14px;
+    -fx-background-color: #000000;
+}
+
+.image-view {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.7), 20, 0, 0, 5);
+}
+
+.title {
+    -fx-font-size: 48px;
+    -fx-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+}
+
+.menu-button {
+    -fx-font-size: 24px;
+    -fx-background-color: transparent;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #ffffff;
+    -fx-border-width: 2px;
+    -fx-padding: 10px 20px;
+}
+
+.menu-button:hover {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #000000;
+}
+
+.overlay {
+    -fx-background-color: rgba(0, 0, 0, 0.7);
+    -fx-padding: 20px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+}
+
+.story-text {
+    -fx-font-size: 18px;
+    -fx-fill: #ffffff;
+    -fx-text-alignment: justify;
+    -fx-max-width: 600px;
+}
+
+.choice-box {
+    -fx-spacing: 10px;
+}
+
+.choice-button {
+    -fx-font-size: 16px;
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #000000;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 8px 16px;
+    -fx-min-width: 200px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 5, 0, 0, 2);
+}
+
+.choice-button:hover {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #000000;
+}
+
+.ending-type {
+    -fx-font-size: 36px;
+    -fx-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+}
+
+.ending-text {
+    -fx-font-size: 20px;
+    -fx-fill: #ffffff;
+    -fx-text-alignment: center;
+    -fx-max-width: 700px;
+}
+
+.ending-content {
+    -fx-spacing: 20px;
+    -fx-alignment: center;
+}
+
+.ending-button {
+    -fx-font-size: 18px;
+    -fx-background-color: transparent;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #ffffff;
+    -fx-border-width: 2px;
+    -fx-padding: 10px 20px;
+}
+
+.ending-button:hover {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #000000;
+}
